@@ -9,7 +9,9 @@ export const NotesSlice=createSlice({
     initialState,
     reducers:{
         addToNote:(state,action)=>{
-
+            const Note=action.payload;
+            state.notes.push(Note);
+            localStorage.setItem("Note",state.notes);
         },
 
         removeNote:(state,action)=>{

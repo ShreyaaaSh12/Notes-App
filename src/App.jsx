@@ -35,7 +35,7 @@ const Route=createBrowserRouter(
       path:'*',
       element:
       <div>
-        <p>404 NOT FOUND!!<br></br>Wong address babyyy</p>
+        <p>404 NOT FOUND!!</p>
       </div>
     }
   ]
@@ -43,8 +43,7 @@ const Route=createBrowserRouter(
 function App() {
 
   return (
-    <div className='bg-black text-white text-5xl'>
-      Notes App
+    <div className='h-full w-full min-h-[1000px] bg-gray-800 text-white flex justify-center'>
       <RouterProvider router={Route} />
     </div>
   )
