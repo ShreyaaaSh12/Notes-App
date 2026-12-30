@@ -4,4 +4,28 @@ const initialState={
     notes:localStorage.getItem("notes")?JSON.parse.getItem("notes"):[]
 }
 
-export default NotesSlice
+export const NotesSlice=createSlice({
+    name:"note",
+    initialState,
+    reducers:{
+        addToNote:(state,action)=>{
+
+        },
+
+        removeNote:(state,action)=>{
+
+        },
+
+        updateNote:(state,action)=>{
+
+        },
+
+        ResetNote:(state,action)=>{
+
+        }
+
+    }
+})
+
+export const {addToNote,removeNote,updateNote,ResetNote}=NotesSlice.actions
+export default NotesSlice.reducer
