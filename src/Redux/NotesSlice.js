@@ -1,7 +1,8 @@
 import { createSlice } from "@reduxjs/toolkit"
+import toast from 'react-hot-toast';
 
 const initialState={
-    notes:localStorage.getItem("notes")?JSON.parse.getItem("notes"):[]
+    notes:localStorage.getItem("notes")?JSON.parse(localStorage.getItem("notes")):[]
 }
 
 export const NotesSlice=createSlice({
@@ -11,7 +12,8 @@ export const NotesSlice=createSlice({
         addToNote:(state,action)=>{
             const Note=action.payload;
             state.notes.push(Note);
-            localStorage.setItem("Note",state.notes);
+            localStorage.setItem("Note",JSON.stringify(state.notes));
+            toast("Note created successfully");
         },
 
         removeNote:(state,action)=>{

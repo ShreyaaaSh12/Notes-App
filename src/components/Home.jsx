@@ -1,7 +1,8 @@
-import React, { useState } from 'react'
+import React, { useState } from 'react';
 import { useDispatch } from 'react-redux';
-import {useSearchParams} from 'react-router-dom'
+import {useSearchParams} from 'react-router-dom';
 import { addToNote, updateNote } from '../Redux/NotesSlice';
+
 const Home = () => {
 
     const [title,setTitle]=useState("");
@@ -15,7 +16,7 @@ const Home = () => {
         title:title,
         content:value,
         id:noteId||Date().toString(36),
-        createdAt:new Date().toISOString
+        createdAt:new Date().toISOString()
       }
 
       if(noteId){

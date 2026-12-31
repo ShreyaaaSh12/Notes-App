@@ -4,6 +4,7 @@ import NavBar from './components/NavBar'
 import Home from './components/Home'
 import Notes from './components/Notes'
 import ViewNote from './components/ViewNote'
+import { Toaster } from 'react-hot-toast';
 
 const Route=createBrowserRouter(
   [
@@ -45,6 +46,7 @@ function App() {
   return (
     <div className='h-full w-full min-h-[1000px] bg-gray-800 text-white flex justify-center'>
       <RouterProvider router={Route} />
+      <Toaster/>
     </div>
   )
 }
