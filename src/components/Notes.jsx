@@ -38,7 +38,17 @@ const Notes = () => {
                         <button>
                           <NavLink to={`/Notes/${note.id}`}>View</NavLink></button>
                         <button><NavLink to={`/?noteId=${note.id}`}>Edit</NavLink></button>
-                        <button>Share</button>
+                        <button onClick={async()=>{
+                          try{
+                          await navigator.share({title:note.title,text:note.content})
+                          toast.success("Share")
+                          }
+                          catch(error){
+                             if (error.name !== "AbortError") {
+                              toast.error("Sharing failed!");
+                             }
+                          }
+                        }}>Share</button>
                       </div>
                       <Date></Date>
                     </div>
