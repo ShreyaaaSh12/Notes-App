@@ -1,6 +1,7 @@
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { removeNote } from '../Redux/NotesSlice';
+import toast from 'react-hot-toast';
 
 const Notes = () => {
 
@@ -31,6 +32,8 @@ const Notes = () => {
                     <div>
                       <div>
                         <button onClick={()=>handleDelete(note.id)}>Delete</button>
+                        <button onClick={()=> {navigator.clipboard.writeText(note.content) 
+                        toast.success("Note copied successfully")}}>Copy</button>
                       </div>
                       <Date></Date>
                     </div>
