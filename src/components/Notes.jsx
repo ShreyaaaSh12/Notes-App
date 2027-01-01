@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
 import { removeNote } from '../Redux/NotesSlice';
 import toast from 'react-hot-toast';
+import { NavLink } from 'react-router-dom';
 
 const Notes = () => {
 
@@ -30,10 +31,14 @@ const Notes = () => {
 
                     </div>
                     <div>
-                      <div>
+                      <div className='flex flex-row gap-5'>
                         <button onClick={()=>handleDelete(note.id)}>Delete</button>
                         <button onClick={()=> {navigator.clipboard.writeText(note.content) 
-                        toast.success("Note copied successfully")}}>Copy</button>
+                        toast.success("Note copied successfully to clipboard")}}>Copy</button>
+                        <button>
+                          <NavLink to={`/Notes/${note.id}`}>View</NavLink></button>
+                        <button><NavLink to={`/?noteId=${note.id}`}>Edit</NavLink></button>
+                        <button>Share</button>
                       </div>
                       <Date></Date>
                     </div>

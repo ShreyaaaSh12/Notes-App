@@ -1,7 +1,9 @@
 import React, { useState } from 'react';
-import { useDispatch } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import {useSearchParams} from 'react-router-dom';
 import { addToNote, updateNote } from '../Redux/NotesSlice';
+import Notes from './Notes';
+import { useEffect } from 'react';
 
 const Home = () => {
 
@@ -9,6 +11,7 @@ const Home = () => {
     const [value,setValue]=useState("");
     const [searchParams,setParams]=useSearchParams();
     const noteId=searchParams.get("noteId");
+    const notes=useSelector((state)=> state.notes.notes);
     const dispatch=useDispatch();
 
     function createNote(){
@@ -30,6 +33,17 @@ const Home = () => {
       setValue("");
       setParams({});
     }
+
+    useEffect(() => {
+      if(noteId){
+        const Note=notes.find((item)=>item.id===noteId);
+        if(Note){
+          setTitle(Note.title);
+          setValue(Note.content);
+        }
+      }
+    }, [noteId,notes]);
+    
   return (
     <div>
       <div className='flex mt-8 justify-between mx-auto'>
