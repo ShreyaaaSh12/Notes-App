@@ -22,8 +22,8 @@ export const NotesSlice=createSlice({
         },
 
         removeNote:(state,action)=>{
-            const Note=action.payload;
-            const idx=state.notes.findIndex((item)=>item.title.toLowerCase()===Note.title.trim().toLowerCase());
+            const NoteId=action.payload;
+            const idx=state.notes.findIndex((item)=>item.id===NoteId);
             if(idx<0){
                 toast.error("Can't delete as toast doesn't exist!!");
                 return;

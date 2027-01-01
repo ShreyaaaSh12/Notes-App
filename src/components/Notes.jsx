@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import { useDispatch, useSelector } from 'react-redux'
+import { removeNote } from '../Redux/NotesSlice';
 
 const Notes = () => {
 
@@ -9,6 +10,10 @@ const Notes = () => {
   const filterData=notes.filter(
     (notes)=> notes.title.toLowerCase().includes(search.toLowerCase())
   );
+
+  function handleDelete(noteId){
+    dispatch(removeNote(noteId));
+  }
   return (
     <div>
       <input type='search' placeholder='Enter title of note you want to search' value={search} onChange={(e)=>setSearch(e.target.value)} className='min-w-[500px] rounded-xl mt-5 bg-black mx-auto p-2'/>
@@ -25,7 +30,7 @@ const Notes = () => {
                     </div>
                     <div>
                       <div>
-                        <button></button>
+                        <button onClick={()=>handleDelete(note.id)}>Delete</button>
                       </div>
                       <Date></Date>
                     </div>
