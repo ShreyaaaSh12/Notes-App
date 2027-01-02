@@ -18,19 +18,19 @@ const Notes = () => {
   }
   return (
     <div>
-      <input type='search' placeholder='Enter title of note you want to search' value={search} onChange={(e)=>setSearch(e.target.value)} className='min-w-[500px] rounded-xl mt-5 bg-black mx-auto p-2'/>
-      <div className='flex flex-col gap-5 mt-5'>
+      <input type='search' placeholder='Enter title of note you want to search' value={search} onChange={(e)=>setSearch(e.target.value)} className='min-w-[1200px] rounded-xl mt-5 bg-white text-black mx-auto p-2'/>
+      <div className='flex flex-row gap-5 text-black bg-white mt-5'>
         {
           filterData.length>0 && filterData.map(
             (note)=>{
               return(
-                <div key={note.id} className='border'>
+                <div key={note.id} className='flex flex-col'>
                   <div>
                     <div>
                       {note.title}
-
                     </div>
-                    <div>
+                    {note.content}
+                    <div className='flex flex-col'>
                       <div className='flex flex-row gap-5'>
                         <button onClick={()=>handleDelete(note.id)}>Delete</button>
                         <button onClick={()=> {navigator.clipboard.writeText(note.content) 

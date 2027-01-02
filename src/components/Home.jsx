@@ -47,14 +47,14 @@ const Home = () => {
   return (
     <div>
       <div className='flex mt-8 justify-between mx-auto'>
-        <input type="text" placeholder='Enter title here' value={title} onChange={(e)=>setTitle(e.target.value)} className='rounded-xl px-4 w-[60%] bg-black '/>
-        <button className='rounded-xl p-4 bg-blue-400' onClick={createNote}>
+        <input type="text" placeholder='Enter title here' value={title} onChange={(e)=>setTitle(e.target.value)} className='rounded-xl px-4 text-black w-[80%] bg-white '/>
+        <button className='rounded-xl p-4 bg-blue-400 font-bold' onClick={createNote}>
           {
             noteId?"Update Note":"Create my note"
           }
         </button>
         </div>
-        <textarea value={value} placeholder='Enter content here' onChange={(e)=>setValue(e.target.value)} className='bg-black p-4 mx-auto mt-8 min-h-[500px] min-w-[600px] rounded-xl'/>
+        <textarea value={value} placeholder='Enter content here' onChange={(e)=>setValue(e.target.value)} className='bg-white text-black p-4 mx-auto mt-8 min-h-[600px] min-w-[1200px] rounded-xl'/>
     
     </div>
   )
